@@ -1,6 +1,6 @@
 # MISG Resources
 
-This repository hosts versioned metadata and downloadable resource definitions for MISG LAUNCHER. The iOS app reads `manifest.json` directly from the `main` branch and only offers runtime entries marked `available` that match iOS arm64.
+This repository hosts versioned metadata and downloadable resource definitions for MISG LAUNCHER. The iOS app reads `manifest.json` directly from the `main` branch and offers runtime entries marked `available` that match iOS arm64.
 
 ## Structure
 
@@ -8,17 +8,15 @@ This repository hosts versioned metadata and downloadable resource definitions f
 - `schemas/manifest.schema.json` — JSON Schema for validating the catalog.
 - `CHANGELOG.md` — resource catalog changes.
 
-Large runtime archives should be published as versioned release assets or hosted at stable HTTPS URLs. The manifest records each archive's platform, architecture, Java version, size, and SHA-256 checksum.
+Large runtime archives are published as versioned GitHub Release assets. The manifest records each archive's platform, architecture, Java version, size, and SHA-256 checksum.
 
-Only runtime packages that have been tested for the target iOS environment should be listed as installable. Desktop Java archives are not automatically compatible with iOS. The launcher verifies each downloaded archive against `size_bytes` and `sha256`, extracts it into its app-managed runtime directory, and checks the extracted `release` metadata before registering it.
+The launcher verifies each downloaded archive against `size_bytes` and `sha256`, extracts it into its app-managed runtime directory, and checks the extracted `release` metadata before registering it. These checks confirm package integrity and platform metadata; they do not replace a physical-device Minecraft launch test.
 
-The catalog is currently empty by design. Do not add placeholder URLs, invented checksums, or desktop Java archives. A runtime should be added only after its exact package has passed installation and Minecraft launch tests on a physical iOS/iPadOS device.
+## Java 25 test runtime
 
-## Preparing the first runtime candidate
+The `package-java25-candidate.yml` workflow runs automatically when its workflow definition changes and can also be started manually from the Actions tab. It downloads the Java 25 iOS arm64 runtime already referenced by the MISG app build, checks the extracted `release` metadata for Java 25 / Darwin / aarch64, repacks it as the `.tar.xz` archive expected by the app, and calculates the exact size and SHA-256.
 
-The \`package-java25-candidate.yml\` workflow can be started manually from the Actions tab. It downloads the Java 25 iOS arm64 package already referenced by the MISG app build, checks the extracted \`release\` metadata for Java 25 / Darwin / aarch64, repacks it as the \`.tar.xz\` archive expected by the app, and calculates the exact size and SHA-256.
-
-The workflow uploads a temporary Actions artifact for inspection. It does not publish a release asset and does not add the runtime to \`manifest.json\`. The package must first be installed through MISG LAUNCHER and tested by launching a Minecraft version that requires Java 25. Only after that test should it receive a stable release URL and an \`available\` manifest entry.
+The workflow publishes a versioned **pre-release test asset**, then updates `manifest.json` with the exact asset URL, byte size, and checksum. Runtime Manager can then download it directly. The entry is labelled as a test candidate and must be installed on a physical iOS/iPadOS device and tested by launching a Minecraft version that requires Java 25 before it is treated as generally verified.
 
 ## Manifest URL
 
