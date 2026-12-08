@@ -1,19 +1,28 @@
-name: Prepare Java 25 iOS runtime candidate
+name: Package Java 25 iOS test runtime
 
 on:
+  push:
+    paths:
+      - ".github/workflows/package-java25-candidate.yml"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: java25-ios-runtime-package
+  cancel-in-progress: false
 
 jobs:
   package:
-    name: Package Java 25 for iOS arm64
+    name: Build and publish Java 25 iOS test runtime
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - name: Checkout resources
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Install packaging tools
         run: |
@@ -29,20 +38,25 @@ jobs:
           curl -fL --retry 3 --retry-all-errors --connect-timeout 20 "https://assets.angelauramc.dev/openjdk/ios-arm64/jre25-ios-aarch64.zip" -o "$work/upstream.zip"
           unzip -q "$work/upstream.zip" -d "$work/source"
           source_archive="$(find "$work/source" -type f -name 'jre25-*.tar.xz' -print -quit)"
-          test -n "$source_archive"
+          if [ -z "$source_archive" ]; then
+            find "$work/source" -maxdepth 4 -type f -print
+            echo "The upstream ZIP did not contain the expected Java 25 TAR.XZ archive."
+            exit 1
+          fi
           tar -xJf "$source_archive" -C "$work/runtime" --no-same-owner
           test -s "$work/runtime/release"
           grep -Eq '^JAVA_VERSION="25([.]|")' "$work/runtime/release"
           grep -qx 'OS_NAME="Darwin"' "$work/runtime/release"
           grep -qx 'OS_ARCH="aarch64"' "$work/runtime/release"
+          test -x "$work/runtime/bin/java"
           tar -cJf dist/misg-java25-ios-arm64.tar.xz -C "$work/runtime" .
           size="$(stat -c '%s' dist/misg-java25-ios-arm64.tar.xz)"
           checksum="$(sha256sum dist/misg-java25-ios-arm64.tar.xz | cut -d ' ' -f 1)"
           java_version="$(sed -n 's/^JAVA_VERSION="\([^"]*\)".*/\1/p' "$work/runtime/release")"
           cat > dist/metadata.json <<EOF
           {
-            "id": "java-25-ios-arm64",
-            "name": "MISG OpenJDK 25 for iOS",
+            "id": "java-25-ios-arm64-test",
+            "name": "MISG OpenJDK 25 for iOS (TEST)",
             "java_version": 25,
             "platform": "ios",
             "architecture": "arm64",
@@ -50,25 +64,96 @@ jobs:
             "archive": "misg-java25-ios-arm64.tar.xz",
             "size_bytes": $size,
             "sha256": "$checksum",
-            "status": "candidate"
+            "status": "test-candidate"
           }
           EOF
           {
-            echo "## Java 25 iOS runtime candidate"
+            echo "## Java 25 iOS test runtime"
             echo
             echo "- Runtime: $java_version"
             echo "- Platform: Darwin / arm64"
             echo "- Archive size: $size bytes"
             echo "- SHA-256: $checksum"
             echo
-            echo "This is a candidate artifact. It has not been published to the installable runtime catalog."
+            echo "The package passed archive and runtime metadata checks. Physical-device installation and Minecraft launch testing are still required."
           } >> "$GITHUB_STEP_SUMMARY"
+          echo "ARCHIVE_SIZE=$size" >> "$GITHUB_ENV"
+          echo "ARCHIVE_SHA256=$checksum" >> "$GITHUB_ENV"
+          echo "JAVA_RUNTIME_VERSION=$java_version" >> "$GITHUB_ENV"
 
-      - name: Upload candidate package
+      - name: Publish pre-release package asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="runtime-java25-ios-test"
+          asset="dist/misg-java25-ios-arm64.tar.xz"
+          notes="Java 25 iOS arm64 test candidate for MISG LAUNCHER.
+
+          The archive passed Java version, Darwin platform, ARM64 architecture, and archive integrity checks. It has not yet been confirmed by a physical-device Minecraft launch test."
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "$asset" --clobber
+            gh release edit "$tag" --title "MISG Java 25 iOS Test Runtime" --notes "$notes" --prerelease
+          else
+            gh release create "$tag" "$asset" --target "$GITHUB_SHA" --title "MISG Java 25 iOS Test Runtime" --notes "$notes" --prerelease
+          fi
+
+      - name: Update the runtime catalog
+        shell: bash
+        run: |
+          set -euo pipefail
+          export ARCHIVE_SIZE ARCHIVE_SHA256
+          python3 - <<'PY'
+          import json
+          import os
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          path = Path("manifest.json")
+          manifest = json.loads(path.read_text(encoding="utf-8"))
+          runtime_id = "java-25-ios-arm64-test"
+          manifest["runtimes"] = [
+              item for item in manifest.get("runtimes", [])
+              if item.get("id") != runtime_id
+          ]
+          manifest["runtimes"].append({
+              "id": runtime_id,
+              "name": "MISG OpenJDK 25 for iOS (TEST)",
+              "java_version": 25,
+              "platform": "ios",
+              "architecture": "arm64",
+              "download_url": "https://github.com/jn5ncjzj7j-byte/MISG-Resources/releases/download/runtime-java25-ios-test/misg-java25-ios-arm64.tar.xz",
+              "sha256": os.environ["ARCHIVE_SHA256"],
+              "size_bytes": int(os.environ["ARCHIVE_SIZE"]),
+              "status": "available",
+              "notes": "TEST CANDIDATE — archive integrity and Darwin/arm64 metadata are validated; physical-device installation and Minecraft launch testing are still required."
+          })
+          manifest["catalog_version"] = "1.0.1"
+          manifest["updated_at"] = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+          path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+          PY
+          python3 scripts/validate_manifest.py
+          python3 -m unittest discover -s tests -v
+
+      - name: Commit catalog update
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifest.json
+          if git diff --cached --quiet; then
+            echo "The runtime catalog is already current."
+          else
+            git commit -m "Publish Java 25 iOS test runtime in catalog"
+            git push origin HEAD:main
+          fi
+
+      - name: Upload build metadata for inspection
         uses: actions/upload-artifact@v4
         with:
-          name: misg-java25-ios-arm64-candidate
-          path: dist/*
+          name: misg-java25-ios-arm64-test-metadata
+          path: dist/metadata.json
           if-no-files-found: error
-          compression-level: 0
           retention-days: 30
