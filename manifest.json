@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "catalog_version": "1.0.1",
-  "updated_at": "2026-12-08T11:54:13Z",
+  "updated_at": "2026-12-08T14:01:01Z",
   "runtimes": [
     {
       "id": "java-25-ios-arm64-test",
@@ -10,8 +10,8 @@
       "platform": "ios",
       "architecture": "arm64",
       "download_url": "https://github.com/jn5ncjzj7j-byte/MISG-Resources/releases/download/runtime-java25-ios-test/misg-java25-ios-arm64.tar.xz",
-      "sha256": "0fb04ff9e244084d91d71b86c838fa21ea792bc3945a9cf39d70852ec896b494",
-      "size_bytes": 24562236,
+      "sha256": "ce3751c2edda92ffb97d8cc2eb818fdebdf11eb5b7362b5072958781242d57c2",
+      "size_bytes": 24579308,
       "status": "available",
       "notes": "TEST CANDIDATE \u2014 archive integrity and Darwin/arm64 metadata are validated; physical-device installation and Minecraft launch testing are still required."
     }
