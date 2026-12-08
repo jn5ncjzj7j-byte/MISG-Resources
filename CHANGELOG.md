@@ -2,18 +2,12 @@
 
 ## Unreleased
 
-- Added a manual GitHub Actions workflow to package the existing Java 25 iOS arm64 runtime into the launcher's expected TAR.XZ format.
-- The workflow validates Java version, Darwin platform, and arm64 architecture, then records the exact archive size and SHA-256.
-- Candidate artifacts are kept out of the installable manifest until a physical-device installation and Minecraft launch test succeeds.
+- Java 25 iOS arm64 packaging publishes a versioned pre-release test package.
+- The workflow calculates and publishes the exact archive size and SHA-256, then updates the runtime catalog automatically.
+- The app can download the Java 25 test candidate directly from Runtime Manager; physical-device installation and Minecraft launch testing are still required before general verification.
 
 ## 1.0.0 — Initial catalog
 
 - Established the versioned resource manifest format.
 - Added runtime metadata fields for iOS arm64 packages.
-- No Java runtime packages are published yet; compatible packages must be validated before listing them.
-
-
-## Unreleased
-
-- Added a documented iOS runtime archive format and device-validation checklist.
-- Added schema-format checking and automated tests for invalid URLs, duplicate IDs, and checksums.
+- Added manifest schema validation and automated tests for invalid URLs, duplicate IDs, and checksums.
