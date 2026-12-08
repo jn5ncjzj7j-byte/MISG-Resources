@@ -29,7 +29,7 @@ RUNTIME = {
 
 class ManifestValidationTests(unittest.TestCase):
     def test_current_manifest_is_valid(self):
-        self.assertEqual(validate_manifest(copy.deepcopy(MANIFEST), SCHEMA), (0, 0))
+        self.assertEqual(validate_manifest(copy.deepcopy(MANIFEST), SCHEMA), (len(MANIFEST["runtimes"]), len(MANIFEST["resources"])))
 
     def test_rejects_http_runtime_download(self):
         manifest = copy.deepcopy(MANIFEST)
