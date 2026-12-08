@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "catalog_version": "1.0.2",
-  "updated_at": "2026-12-08T16:00:00Z",
+  "catalog_version": "1.0.1",
+  "updated_at": "2026-12-08T17:16:15Z",
   "runtimes": [
     {
       "id": "java-21-ios-arm64-test",
@@ -13,7 +13,7 @@
       "sha256": "11a11f99d01e1725d46324adb46d9c36673fc724588ca672e3478fa15d9598d6",
       "size_bytes": 24154232,
       "status": "available",
-      "notes": "TEST CANDIDATE — archive integrity and Darwin/arm64 metadata are validated; physical-device installation and Minecraft launch testing are still required."
+      "notes": "TEST CANDIDATE \u2014 archive integrity and Darwin/arm64 metadata are validated; physical-device installation and Minecraft launch testing are still required."
     },
     {
       "id": "java-25-ios-arm64-test",
@@ -22,10 +22,10 @@
       "platform": "ios",
       "architecture": "arm64",
       "download_url": "https://github.com/jn5ncjzj7j-byte/MISG-Resources/releases/download/runtime-java25-ios-test/misg-java25-ios-arm64.tar.xz",
-      "sha256": "ce3751c2edda92ffb97d8cc2eb818fdebdf11eb5b7362b5072958781242d57c2",
-      "size_bytes": 24579308,
+      "sha256": "9d672d74087f2065d34b2dff3eda1ff9ab1bfb26d77366234d26a151ae44c596",
+      "size_bytes": 24579692,
       "status": "available",
-      "notes": "TEST CANDIDATE — archive integrity and Darwin/arm64 metadata are validated; physical-device installation and Minecraft launch testing are still required."
+      "notes": "TEST CANDIDATE \u2014 archive integrity and Darwin/arm64 metadata are validated; physical-device installation and Minecraft launch testing are still required."
     }
   ],
   "resources": []
