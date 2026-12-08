@@ -1,3 +1,8 @@
+## 1.0.4 — Java 17 release URL correction
+- Point the Java 17 runtime entry to the published pre-release asset hosted in MISG-Resources.
+- Keep Java 17 marked as a test candidate pending physical iPad installation and Minecraft launch testing.
+- Record Java 8 as the next runtime under development; it is not listed as downloadable until its build is validated.
+
 # MISG Resources Changelog
 
 ## Unreleased
