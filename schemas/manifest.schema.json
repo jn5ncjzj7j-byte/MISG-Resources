@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/jn5ncjzj7j-byte/MISG-Resources/main/schemas/manifest.schema.json",
+  "title": "MISG Resources Manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "catalog_version",
+    "updated_at",
+    "runtimes",
+    "resources"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "catalog_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "runtimes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "java_version",
+          "platform",
+          "architecture",
+          "download_url",
+          "sha256",
+          "size_bytes",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "java_version": {
+            "type": "integer",
+            "minimum": 8
+          },
+          "platform": {
+            "type": "string",
+            "enum": [
+              "ios"
+            ]
+          },
+          "architecture": {
+            "type": "string",
+            "enum": [
+              "arm64"
+            ]
+          },
+          "download_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "available",
+              "deprecated",
+              "withdrawn"
+            ]
+          },
+          "minimum_ios": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "resources": {
+      "type": "array"
+    }
+  },
+  "additionalProperties": false
+}
