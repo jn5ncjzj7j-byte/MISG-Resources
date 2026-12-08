@@ -1,8 +1,20 @@
 {
   "schema_version": 1,
-  "catalog_version": "1.0.1",
-  "updated_at": "2026-12-08T17:16:15Z",
+  "catalog_version": "1.0.3",
+  "updated_at": "2026-12-08T17:22:00Z",
   "runtimes": [
+    {
+      "id": "java-17-ios-arm64-test",
+      "name": "MISG OpenJDK 17 for iOS (TEST)",
+      "java_version": 17,
+      "platform": "ios",
+      "architecture": "arm64",
+      "download_url": "https://github.com/jn5ncjzj7j-byte/java-ios-Runtime/releases/download/runtime-java17-ios-test/misg-java17-ios-arm64.tar.xz",
+      "sha256": "f95a64474ef4295ab2922e0f1147781fdbf0492a1065d04369d1fa46833001e9",
+      "size_bytes": 21989024,
+      "status": "available",
+      "notes": "TEST CANDIDATE — Java 17 build passed archive, Darwin/arm64 metadata, and Mach-O ARM64 checks. Physical-device installation and Minecraft launch testing are still required."
+    },
     {
       "id": "java-21-ios-arm64-test",
       "name": "MISG OpenJDK 21 for iOS (TEST)",
@@ -13,7 +25,7 @@
       "sha256": "11a11f99d01e1725d46324adb46d9c36673fc724588ca672e3478fa15d9598d6",
       "size_bytes": 24154232,
       "status": "available",
-      "notes": "TEST CANDIDATE \u2014 archive integrity and Darwin/arm64 metadata are validated; physical-device installation and Minecraft launch testing are still required."
+      "notes": "TEST CANDIDATE — archive integrity and Darwin/arm64 metadata are validated; physical-device installation and Minecraft launch testing are still required."
     },
     {
       "id": "java-25-ios-arm64-test",
@@ -25,7 +37,7 @@
       "sha256": "9d672d74087f2065d34b2dff3eda1ff9ab1bfb26d77366234d26a151ae44c596",
       "size_bytes": 24579692,
       "status": "available",
-      "notes": "TEST CANDIDATE \u2014 archive integrity and Darwin/arm64 metadata are validated; physical-device installation and Minecraft launch testing are still required."
+      "notes": "TEST CANDIDATE — archive integrity and Darwin/arm64 metadata are validated; physical-device installation and Minecraft launch testing are still required."
     }
   ],
   "resources": []
