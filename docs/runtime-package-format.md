@@ -8,11 +8,11 @@ The archive must place the runtime files at its root, not inside an extra enclos
 
 The release file must contain at least:
 
-    JAVA_VERSION="21.0.x"
+    JAVA_VERSION="17.0.x"
     OS_NAME="Darwin"
     OS_ARCH="aarch64"
 
-Use the actual Java version string for the runtime being packaged. The launcher reads JAVA_VERSION to determine the Java major version and checks OS_NAME and OS_ARCH before registering the runtime.
+Use the actual Java version string for the runtime being packaged. The MISG catalog currently includes Java 17, Java 21, and Java 25 iOS ARM64 test candidates. The launcher reads JAVA_VERSION to determine the Java major version and checks OS_NAME and OS_ARCH before registering the runtime.
 
 ## Compatibility requirements
 
