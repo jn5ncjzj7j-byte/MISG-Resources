@@ -15,3 +15,11 @@ Only runtime packages that have been tested for the target iOS environment shoul
 ## Manifest URL
 
 `https://raw.githubusercontent.com/jn5ncjzj7j-byte/MISG-Resources/main/manifest.json`
+
+## Runtime package guide
+
+See [docs/runtime-package-format.md](docs/runtime-package-format.md) for the archive layout, compatibility checks, and publishing requirements.
+
+## Validation
+
+GitHub Actions validates the manifest schema, package URLs, duplicate IDs, and regression tests on every push to `main` and pull request.
