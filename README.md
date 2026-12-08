@@ -1,6 +1,6 @@
 # MISG Resources
 
-This repository hosts versioned metadata and downloadable resource definitions for MISG LAUNCHER.
+This repository hosts versioned metadata and downloadable resource definitions for MISG LAUNCHER. The iOS app reads `manifest.json` directly from the `main` branch and only offers runtime entries marked `available` that match iOS arm64.
 
 ## Structure
 
@@ -10,7 +10,9 @@ This repository hosts versioned metadata and downloadable resource definitions f
 
 Large runtime archives should be published as versioned release assets or hosted at stable HTTPS URLs. The manifest records each archive's platform, architecture, Java version, size, and SHA-256 checksum.
 
-Only runtime packages that have been tested for the target iOS environment should be listed as installable. Desktop Java archives are not automatically compatible with iOS.
+Only runtime packages that have been tested for the target iOS environment should be listed as installable. Desktop Java archives are not automatically compatible with iOS. The launcher verifies each downloaded archive against `size_bytes` and `sha256`, extracts it into its app-managed runtime directory, and checks the extracted `release` metadata before registering it.
+
+The catalog is currently empty by design. Do not add placeholder URLs, invented checksums, or desktop Java archives. A runtime should be added only after its exact package has passed installation and Minecraft launch tests on a physical iOS/iPadOS device.
 
 ## Manifest URL
 
