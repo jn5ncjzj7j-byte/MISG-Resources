@@ -1,5 +1,7 @@
 name: Package Java 25 iOS test runtime
 
+run-name: Build Java 25 test runtime and refresh catalog
+
 on:
   push:
     paths:
