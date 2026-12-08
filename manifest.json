@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "catalog_version": "1.0.3",
-  "updated_at": "2026-12-08T17:22:00Z",
+  "catalog_version": "1.0.4",
+  "updated_at": "2026-12-09T00:30:00Z",
   "runtimes": [
     {
       "id": "java-17-ios-arm64-test",
@@ -9,11 +9,11 @@
       "java_version": 17,
       "platform": "ios",
       "architecture": "arm64",
-      "download_url": "https://github.com/jn5ncjzj7j-byte/java-ios-Runtime/releases/download/runtime-java17-ios-test/misg-java17-ios-arm64.tar.xz",
+      "download_url": "https://github.com/jn5ncjzj7j-byte/MISG-Resources/releases/download/runtime-java17-ios-test/misg-java17-ios-arm64.tar.xz",
       "sha256": "f95a64474ef4295ab2922e0f1147781fdbf0492a1065d04369d1fa46833001e9",
       "size_bytes": 21989024,
       "status": "available",
-      "notes": "TEST CANDIDATE — Java 17 build passed archive, Darwin/arm64 metadata, and Mach-O ARM64 checks. Physical-device installation and Minecraft launch testing are still required."
+      "notes": "TEST CANDIDATE — published in MISG-Resources. Build validation confirms Java 17, Darwin, ARM64, and Mach-O ARM64. Physical iPad installation and Minecraft launch testing are still required."
     },
     {
       "id": "java-21-ios-arm64-test",
