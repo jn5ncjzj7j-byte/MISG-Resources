@@ -12,6 +12,10 @@ Large runtime archives are published as versioned GitHub Release assets. The man
 
 The launcher verifies each downloaded archive against `size_bytes` and `sha256`, extracts it into its app-managed runtime directory, and checks the extracted `release` metadata before registering it. These checks confirm package integrity and platform metadata; they do not replace a physical-device Minecraft launch test.
 
+## Java 17 test runtime
+
+The Java 17 iOS arm64 runtime is published as the `runtime-java17-ios-test` pre-release asset. Its manifest entry points to the asset in this repository and includes the verified archive size and SHA-256. Build metadata and Mach-O architecture checks passed; physical-device installation and Minecraft launch testing are still required.
+
 ## Java 25 test runtime
 
 The `package-java25-candidate.yml` workflow runs automatically when its workflow definition changes and can also be started manually from the Actions tab. It downloads the Java 25 iOS arm64 runtime already referenced by the MISG app build, checks the extracted `release` metadata for Java 25 / Darwin / aarch64, repacks it as the `.tar.xz` archive expected by the app, and calculates the exact size and SHA-256.
@@ -23,6 +27,8 @@ The workflow publishes a versioned **pre-release test asset**, then updates `man
 `https://raw.githubusercontent.com/jn5ncjzj7j-byte/MISG-Resources/main/manifest.json`
 
 ## Runtime package guide
+
+Java 8 is the next runtime being prepared in `java-ios-Runtime`. It will be added to this catalog only after its iOS ARM64 build and package validation pass.
 
 See [docs/runtime-package-format.md](docs/runtime-package-format.md) for the archive layout, compatibility checks, and publishing requirements.
 
