@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "catalog_version": "1.0.2",
-  "updated_at": "2026-12-09T09:00:00Z",
+  "updated_at": "2026-12-09T01:49:04Z",
   "runtimes": [
     {
       "id": "java-8-ios-arm64-test",
