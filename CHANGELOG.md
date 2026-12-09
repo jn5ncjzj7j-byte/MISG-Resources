@@ -1,7 +1,11 @@
+## 1.0.5 — Java 8 runtime candidate
+- Add the Java 8 iOS arm64 pre-release package to the runtime catalog with its verified archive size and SHA-256.
+- Mark Java 8 as a test candidate pending physical iPad installation and Minecraft launch testing.
+
 ## 1.0.4 — Java 17 release URL correction
 - Point the Java 17 runtime entry to the published pre-release asset hosted in MISG-Resources.
 - Keep Java 17 marked as a test candidate pending physical iPad installation and Minecraft launch testing.
-- Record Java 8 as the next runtime under development; it is not listed as downloadable until its build is validated.
+- Publish Java 8 as an iOS arm64 pre-release test runtime after its build and archive validation passed.
 
 # MISG Resources Changelog
 
