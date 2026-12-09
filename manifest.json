@@ -1,8 +1,20 @@
 {
   "schema_version": 1,
-  "catalog_version": "1.0.1",
-  "updated_at": "2026-12-09T01:47:11Z",
+  "catalog_version": "1.0.2",
+  "updated_at": "2026-12-09T09:00:00Z",
   "runtimes": [
+    {
+      "id": "java-8-ios-arm64-test",
+      "name": "MISG OpenJDK 8 for iOS (TEST)",
+      "java_version": 8,
+      "platform": "ios",
+      "architecture": "arm64",
+      "download_url": "https://github.com/jn5ncjzj7j-byte/MISG-Resources/releases/download/runtime-java8-ios-test/misg-java8-ios-arm64.tar.xz",
+      "sha256": "b1aa32aa86865b270945cd318d848a4d917c7fec613e5ba99500e2a9e753fc47",
+      "size_bytes": 27560144,
+      "status": "available",
+      "notes": "TEST CANDIDATE — Java 8 build and archive validation confirm Darwin, ARM64, and Mach-O ARM64. Physical iPad installation and Minecraft launch testing are still required."
+    },
     {
       "id": "java-17-ios-arm64-test",
       "name": "MISG OpenJDK 17 for iOS (TEST)",
@@ -13,7 +25,7 @@
       "sha256": "f95a64474ef4295ab2922e0f1147781fdbf0492a1065d04369d1fa46833001e9",
       "size_bytes": 21989024,
       "status": "available",
-      "notes": "TEST CANDIDATE \u2014 published in MISG-Resources. Build validation confirms Java 17, Darwin, ARM64, and Mach-O ARM64. Physical iPad installation and Minecraft launch testing are still required."
+      "notes": "TEST CANDIDATE — published in MISG-Resources. Build validation confirms Java 17, Darwin, ARM64, and Mach-O ARM64. Physical iPad installation and Minecraft launch testing are still required."
     },
     {
       "id": "java-21-ios-arm64-test",
@@ -25,7 +37,7 @@
       "sha256": "11a11f99d01e1725d46324adb46d9c36673fc724588ca672e3478fa15d9598d6",
       "size_bytes": 24154232,
       "status": "available",
-      "notes": "TEST CANDIDATE \u2014 archive integrity and Darwin/arm64 metadata are validated; physical-device installation and Minecraft launch testing are still required."
+      "notes": "TEST CANDIDATE — archive integrity and Darwin/arm64 metadata are validated; physical-device installation and Minecraft launch testing are still required."
     },
     {
       "id": "java-25-ios-arm64-test",
@@ -37,7 +49,7 @@
       "sha256": "3a64f6cdeaa01a7130cb99824a2b1da2f093fe4590b05b4e6089586b0f53a1f7",
       "size_bytes": 24563964,
       "status": "available",
-      "notes": "TEST CANDIDATE \u2014 archive integrity and Darwin/arm64 metadata are validated; physical-device installation and Minecraft launch testing are still required."
+      "notes": "TEST CANDIDATE — archive integrity and Darwin/arm64 metadata are validated; physical-device installation and Minecraft launch testing are still required."
     }
   ],
   "resources": []
